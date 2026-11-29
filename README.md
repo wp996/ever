@@ -49,6 +49,8 @@ flowchart LR
 ├── knowledge_base.py       # 入库（切块、去重、写入 Chroma）
 ├── config_data.py          # 全部配置集中管理
 ├── app_qa.py               # Streamlit 聊天界面
+├── api_server.py           # FastAPI 服务化：/health + /chat，模块级懒加载避免每请求加载模型
+├── test_api_server.py      # 接口测试：覆盖正常问答 / 空问题 / 缺字段 / 服务端异常
 ├── eval_retrieval.py       # 检索层评测：hit_rate@1/@5、MRR、分组对比
 ├── debug_q27.py            # 单题失败归因脚本
 ├── ingest_data.py          # 批量入库脚本
