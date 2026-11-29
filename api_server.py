@@ -40,4 +40,4 @@ def chat(req: ChatRequest):
         return ChatResponse(answer=res, session_id=req.session_id)
     except Exception as e:
         print(f"[chat] 失败: {type(e).__name__}: {e}")
-        raise HTTPException(status_code=500, detail="服务暂时不可用")
+        raise HTTPException(status_code=500, detail="服务暂时不可用") from e
