@@ -32,7 +32,7 @@ def health():
 @app.post("/chat", response_model=ChatResponse)
 def chat(req: ChatRequest):
     if not req.question.strip():
-        raise HTTPException(status_code=400, detail="服务暂时不可用")
+        raise HTTPException(status_code=400, detail="question 不能为空")
     try:
         service=get_rag_service()
         cfg={"configurable":{"session_id":req.session_id}}
@@ -40,4 +40,4 @@ def chat(req: ChatRequest):
         return ChatResponse(answer=res, session_id=req.session_id)
     except Exception as e:
         print(f"[chat] 失败: {type(e).__name__}: {e}")
-        raise HTTPException(status_code=500)
+        raise HTTPException(status_code=500, detail="服务暂时不可用")
